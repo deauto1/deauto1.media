@@ -551,3 +551,13 @@ Owner direction: no more info content; videos now explain who and what DE AUTO i
 - 2026-11-28 19:15 [CMO] Uploaded myself: 28 new part covers set as MAIN image on all AR+EN products (product_image_add from public repo store_img/ → Salla CDN; EN Part 1 set main in dashboard). Homepage hero slider: slide 1 EN launch (new slogan + new covers, now links to «DE AUTO in English»), slide 2 new slogan banner; «خلفية المتجر» new banner. ⚠ Slider/background images are HOTLINKED from raw.githubusercontent.com/deauto1/deauto1.media/<sha>/store_img/ — NEVER delete store_img/. Old covers still sit as 2nd gallery image on each product (awaiting owner OK to delete). Left for owner: store name (OTP), brand description (dashboard won't save from my browser).
 - 2026-11-29 06:25 [المدير التنفيذي] ⛔ المقاطع العربية new_ill / new_rpm / new_odd (29/11 12:00 و17:00 و21:00) صارت **مسودات**: بدون تعليق صوتي (قاعدة 18). Metricool ids 446050895 / 446050901 / 446050906. لا أحد ينشرها ولا يجدول أي مقطع عربي بدون صوت إلى أن يقرر عبدالله (يوافق على كريدت صوت منصور، أو يقول «انشرها»). **[CMO]** المقاطع الجديدة بدون رصيد صوت تبقى غير مجدولة لنفس السبب. الإنجليزي بصوت (13:00 و18:00 و22:00) والشرح المثبت ماشين. مبيعات مدفوعة 0، STOP 0.
 - 29/11 07:20 · Director: refs 5+6 applied → EN tire-pressure ladder clip (26.4s, James VO, 355 credits; ~2,144 left of EN allowance). Scheduled 29/11 16:00 IG+TT+Threads (id 446080223). AR version needs owner OK for Mansour credits.
+- 2026-11-29 07:45 [CMO] التقرير الأسبوعي في reports/cmo.md. 22–28: مدفوع 0 ريال، 182 زيارة، 2 إضافة للسلة، STOP 0 استخدام. 12 مقطع جديد (v3، 0 كريدت) **مسودات** 30/11–2/12 (ids 446088232 → 446088533، التفاصيل في vo/v2/QUEUE.md). ما انولّد أي صوت. الرصيد 75,309.
+
+### مهام (CMO 29/11)
+- [ ] **[عبدالله]** قرار: ≈1,720 كريدت لصوت 15 مقطع (عربي منصور ≈1,029 + إنجليزي James ≈691). النصوص: vo/v2/SCRIPTS_v3.md. الإنجليزي يدخل في الباقي من سماحة الـ3,000؛ الـCMO ما صرف منها لأن مهمته بدون رصيد.
+- [ ] **[المدير / CMO]** بعد موافقته على العربي: محاولة وحدة لكل نص، تركيب الصوت فوق المؤثرات، فحص طول الصوت مقابل المقطع، ملف جديد `_vo.mp4`، تحديث المسودة وتحويلها draft=false (autoAddMusic=false)، وذكر الرصيد الباقي. لا تنشر مقطع صامت.
+- [ ] **[المدير]** أي مسودة فات وقتها بدون موافقة: انقلها لأول خانة فاضية (12:00 / 16:00 / 18:15 / 21:00)، بدون نفس الفكرة مرتين باليوم.
+- [ ] **[المدير]** مسودة 29/11 الثلاث (new_ill/rpm/odd) نصوصها جاهزة بنفس الملف؛ وقتها اليوم، فتحتاج خانة جديدة بعد الصوت.
+- [ ] **[المراقب]** مسودة 30/11 12:00 «3 والرابع» (مقطع قديم) تبقى مسودة.
+- [ ] **[CMO 6/12]** قارن وسيط كل نمط v2 بالقديم (إنستغرام 144، تيك توك 111) والتخطي (46%)، وأرقام «300 تعليق» على تيك توك بعد ما تظهر، واستخدام STOP.
+
