@@ -19,3 +19,15 @@
 - «لاحظت؟» (dark mystery teaser, the two light bars) "pulled people in".
 - «قلّب معي الجزء 1» (flip through the real product) is what people "kept coming back" to.
 - Action: repeat the comment-goal challenge (300 comments = STOP code), and make a new «قلّب معي» flip-through of Part 1 / Chapter 1.
+
+## 2026-11-29 · Ref 5: AI-poster tips (Arabic designer, talking head)
+- Each tip = one short spoken line + a before→after image pair that pops up beside the speaker (before first, after slides in next to it). The viewer sees the result of every tip, not just hears it.
+- Karaoke captions: each word lights up in a colour pill as it is spoken. Keeps eyes on screen.
+- Fast pace: a new tip every 2–3s, no dead air; closing CTA «اعملي فولو».
+- DE AUTO version: every claim gets a visual proof card (wrong vs right) and captions get a word-by-word highlight in brand red.
+
+## 2026-11-29 · Ref 6: "How to speak" ladder (English creator)
+- Ladder format: ❌ BAD → ⚠️ Better → ✅ Good → ⭐ Best, same idea shown 4 times, each level on screen with its label.
+- A rhythm meter at the top: a bar with a marker that moves with the voice, so you SEE pacing (dashes, dots, peaks for tone). It is a built-in progress bar, so people stay to see «best».
+- The point itself: rushing loses people, dragging bores them, rhythm + tone changes keep them. Our voiceovers must have short phrases, real pauses and rising/falling tone, not a flat read.
+- DE AUTO version: «4 ways to check tire pressure — only one is right» ladder (Part 10), VO written in short rhythmic beats, a meter that fills per level, karaoke captions.
