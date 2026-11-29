@@ -13,3 +13,4 @@
 | DEAUTO_en_odd_vo.mp4 | EN find-it + voice | ref 1 | مجدول 29/11 22:00 IG+TT+Threads |
 
 ما فيه ولا مقطع «جاهز» (29/11 06:20). الخانات الفاضية تبقى فاضية.
+- 29/11 16:00 — DEAUTO_en_ladder_tires.mp4 (EN, James VO, refs 5+6: BAD→BEST ladder + rhythm meter + karaoke) → IG Reel + TT + Threads · Metricool id 446080223 · Part 10
