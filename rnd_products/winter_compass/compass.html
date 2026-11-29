@@ -1,0 +1,104 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Cairo;font-weight:600;src:url(assets/cairo-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Cairo;font-weight:600;src:url(assets/cairo-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-2199}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-2199}
+@font-face{font-family:Bebas;src:url(assets/bebas-neue-latin-400-normal.woff2)}
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#FCFCFC;color:#111;font-family:Cairo,sans-serif;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.en{font-family:Bebas;direction:ltr;unicode-bidi:isolate;letter-spacing:2px}
+bdi{unicode-bidi:isolate}
+.brand{display:flex;align-items:center;gap:.5em;font-weight:900}
+.brand img{height:1.9em}
+.bar{height:.22em;width:3.4em;background:#e5322d;border-radius:1em}
+/* slides 1080x1350 */
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;padding:64px 72px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:34px}
+.cnt{font-size:38px;color:#9a988f}
+.slide>.bar{font-size:34px;margin-top:20px}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:28px;color:#6f6d66;font-weight:600}
+.foot .en{font-size:34px}
+.k{font-size:44px;font-weight:900;color:#e5322d}
+h1{font-weight:900;font-size:150px;line-height:1.25}
+h2{font-weight:900;font-size:76px;line-height:1.4}
+.sub{font-weight:600;font-size:46px;line-height:1.6;color:#55534c;margin-top:30px}
+.swipe{align-self:flex-start;margin-top:60px;background:#111;color:#fff;border-radius:60px;padding:8px 52px 18px;font-size:46px;font-weight:900}
+.hint{margin-top:44px;font-size:47px;font-weight:600;line-height:1.7;border-right:10px solid #e5322d;padding-right:30px;color:#2b2a27}
+.part{margin-top:52px;background:#111;color:#fff;border-radius:34px;padding:30px 42px 34px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.part .a{font-size:34px;font-weight:600;color:#c9c7bf}
+.part .b{font-size:52px;font-weight:900;line-height:1.45}
+.part .c{font-size:36px;color:#c9c7bf;margin-top:2px;text-align:right}
+.part .n{font-family:Bebas;font-size:190px;line-height:.9;color:#e5322d;direction:ltr}
+.note{font-size:30px;font-weight:600;color:#6f6d66;line-height:1.7;margin-top:44px}
+/* list (A4 sheet and store image) */
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #e6e4de}
+.row .q{font-weight:900}
+.row .h{font-weight:600;color:#55534c}
+.row .p{flex:0 0 auto;text-align:center;background:#111;color:#fff;border-radius:.6em}
+.row .p span{display:block;font-weight:600;color:#c9c7bf}
+.row .p b{display:block;font-family:Bebas;color:#e5322d;font-weight:400;line-height:1}
+.a4{width:210mm;height:297mm;padding:12mm 14mm 9mm;display:flex;flex-direction:column;overflow:hidden}
+.a4 .top{font-size:15px}
+.a4 .cnt{font-size:17px}
+.a4>.bar{font-size:15px;margin-top:2mm}
+.a4 h1{font-size:34px;margin-top:3mm}
+.a4 .lead{font-size:14px;font-weight:600;color:#55534c;line-height:1.7}
+.a4 .rows{margin-top:3mm;flex:1;justify-content:space-between}
+.a4 .row{gap:6mm;flex:1}
+.a4 .row .q{font-size:16.5px;line-height:1.6}
+.a4 .row .h{font-size:12px;line-height:1.75}
+.a4 .row .p{width:36mm;padding:1.5mm 2mm 2mm;border-radius:3mm}
+.a4 .row .p span{font-size:10.5px;line-height:1.5}
+.a4 .row .p b{font-size:36px}
+.a4 .box{margin-top:3mm;border:1.5px solid #111;border-radius:3mm;padding:2mm 4mm 2.5mm;font-size:11.5px;font-weight:600;line-height:1.8}
+.a4 .foot{font-size:10px;margin-top:2.5mm;gap:6mm;line-height:1.6}
+.a4 .foot .en{font-size:15px;white-space:nowrap}
+.store .rows{flex:1;margin-top:28px}
+.store .row{flex:1;gap:30px;padding:7px 0}
+.store .row .q{font-size:38px;line-height:1.5}
+.store .row .p{width:230px;padding:4px 10px 8px;border-radius:20px;display:flex;justify-content:center;align-items:center;gap:16px}
+.store .row .p span{font-size:28px}
+.store .row .p b{font-size:66px}
+.store h2{margin-top:20px;font-size:64px;line-height:1.35}
+</style></head><body><div id="root"></div>
+<script>
+// Source check (English edition in english/books): ch10 p8, ch9 p13, ch14 p12, ch6 p9, ch8 p14, ch5 p16
+const E=t=>`<bdi dir="ltr">${t}</bdi>`;
+const ROWS=[
+ {part:10,title:'الإطارات والجنوط',en:'Tires and Wheels',q:'أول مطرة، وتحس السيارة تسبح؟',
+  h:`الماء ما ينضغط. نقشة الإطار هي اللي تصرّفه، وإذا ضعفت ممكن الإطار يطفو فوق الماء ${E('(Hydroplaning)')}.`},
+ {part:9,title:'الفرامل والأمان',en:'Brakes and Safety',q:'صفير حاد وأنت تفرمل؟',
+  h:`فيه لسان معدني صغير يصفّر إذا قربت الفحمات تخلص ${E('(Wear Indicator)')}. وفيه فحمات تخلص بدون صوت.`},
+ {part:14,title:'الصيانة والعناية',en:'Maintenance and Care',q:'لمبة ولعت فجأة بالطريق؟',
+  h:'القاعدة العامة: الأحمر يعني وقّف بأمان، والبرتقالي يعني افحص قريب. ودليل سيارتك هو المرجع.'},
+ {part:6,title:'أنظمة الدفع والعزم',en:'Drive Systems and Torque',q:'ناوي البر، وصاحبك يقول «دبل ثقيل»؟',
+  h:`غالبًا الخفيف ${E('(4H)')} للرمل المتوسط والطرق الترابية والمطر، والثقيل ${E('(4L)')} للزحف البطيء في الرمل العميق والطين والطلعات الصعبة.`},
+ {part:8,title:'التعليق والثبات',en:'Suspension and Handling',q:'تعدّي المطب والسيارة تظل تنط؟',
+  h:`المساعد ${E('(Shock Absorber)')} هو اللي يهدّي النطة. إذا ضعف، السيارة ترتد أكثر من اللازم وتستاهل فحص.`},
+ {part:5,title:'ناقل الحركة',en:'Transmission',q:'القير يتأخر، أو تشم ريحة حرق؟',
+  h:'هذي من العلامات اللي تبي فحص، ومعها زيت أحمر أو بني تحت السيارة. وكل نوع قير له زيته.'}
+];
+const N=ROWS.length+2, Q=new URLSearchParams(location.search), mode=Q.get('m')||'sheet', i=+(Q.get('i')||0);
+const brand='<div class="brand"><img src="assets/logo_k.png"><span>دي اوتو</span></div>';
+const head=c=>`<div class="top">${brand}<div class="cnt en">${c}</div></div><div class="bar"></div>`;
+const foot=l=>`<div class="foot"><span>${l}</span><span class="en">DE AUTO</span></div>`;
+const list=withHint=>`<div class="rows">${ROWS.map(r=>`<div class="row"><div><div class="q">${r.q}</div>${withHint?`<div class="h">${r.h}</div>`:''}</div><div class="p"><span>الجزء</span><b>${r.part}</b>${withHint?`<span>${r.title}</span>`:''}</div></div>`).join('')}</div>`;
+let html='';
+if(mode==='slide'){
+ const c=`${i+1} / ${N}`;
+ if(i===0) html=`<div class="slide">${head(c)}<div class="mid"><div class="k">قبل المطر والكشتة ومشوار الإجازة</div><h1>بوصلة<br>الشتاء</h1><h2 style="margin-top:26px">وش حاصل بسيارتك…<br>وأي جزء يخصك؟</h2><div class="swipe">اسحب ←</div></div>${foot('ما نعلمك، إحنا نفهمك')}</div>`;
+ else if(i<=ROWS.length){const r=ROWS[i-1];html=`<div class="slide">${head(c)}<div class="mid"><div class="k">الموقف ${i}</div><h2>${r.q}</h2><div class="hint">${r.h}</div><div class="part"><div><div class="a">الباقي من القصة في</div><div class="b">${r.title}</div><div class="c">${E(r.en)}</div></div><div style="text-align:center"><div class="a">الجزء</div><div class="n">${r.part}</div></div></div></div>${foot('ترفيهي فقط')}</div>`;}
+ else html=`<div class="slide">${head(c)}<div class="mid"><div class="k">دورك</div><h2 style="font-size:92px">أي موقف<br>صار لك؟</h2><div class="sub">اكتب رقمه من 1 إلى ${ROWS.length} في التعليقات.<br>والجزء اللي يخصه تلقاه من الرابط في البايو.</div><div class="swipe" style="background:#e5322d">ما نعلمك، إحنا نفهمك</div><div class="note">ترفيهي فقط. معلومات عامة تختلف من سيارة لسيارة، وما هي تشخيص. ارجع لدليل المالك، وأي شي يخص الأمان خل الفني يشوفه.</div></div>${foot('deauto1.com')}</div>`;
+} else if(mode==='store'){
+ html=`<div class="slide store">${head('WINTER')}<h2>وش حاصل بسيارتك؟<br><span style="color:#e5322d">هذا جزؤك</span></h2>${list(false)}<div class="foot" style="margin-top:34px"><span>ترفيهي فقط · ما نعلمك، إحنا نفهمك</span><span class="en">DE AUTO</span></div></div>`;
+} else {
+ html=`<div class="a4">${head('WINTER COMPASS')}<h1>بوصلة الشتاء: وش حاصل بسيارتك؟</h1><div class="lead">اختر الموقف اللي يشبهك، خذ التلميحة، والباقي من القصة في الجزء المكتوب جنبه. قبل المطر والكشتة ومشوار الإجازة.</div>${list(true)}
+ <div class="box"><b style="color:#e5322d">قبل مشوار الطريق</b> (من إرشادات المرور): شيّك على الجو، وعلى الأنوار والإطارات والفرامل، وتأكد من الإطار الاحتياطي وعدّته وعلبة الإسعافات، واختر طريقك من الخريطة، ونم زين وخذ راحات.<br><b style="color:#e5322d">وقت المطر:</b> خفّف السرعة، وخلّ مسافة، وشغّل الأنوار والمساحات، وابتعد عن تجمعات المياه ومجاري السيول.</div>
+ <div class="foot"><span>ترفيهي فقط. معلومات عامة تختلف من سيارة لسيارة، وما هي تشخيص ولا تغني عن دليل المالك والفحص عند الفني. · ما نعلمك، إحنا نفهمك · deauto1.com</span><span class="en">DE AUTO</span></div></div>`;
+}
+document.getElementById('root').innerHTML=html;
+Promise.all([...document.images].map(m=>m.decode().catch(()=>{}))).then(()=>document.fonts.ready).then(()=>{document.title='ready'});
+</script></body></html>
