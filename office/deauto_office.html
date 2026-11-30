@@ -1,0 +1,363 @@
+<title>مقر دي اوتو</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: the owner's headquarters, built the way he means the company to become; night, quiet, expensive
+   IDEA the top floor of a tower HQ at night, seen as a cutaway: every AI employee at a desk in their department
+   PICTURE 3D floor (three.js + bloom): glass walls, lit city, red brand light, boardroom with the million goal, car on a turntable
+   COLOUR one visual world: near-black ground, white ink, graphite panels, signal red #e5322d
+   TYPE IBM Plex Sans Arabic 700 titles, 400/500 text
+   LAYOUT modest title row with the honest numbers; the floor fills the screen; chosen employee + roster below; phone stacks */
+:root{color-scheme:dark;--bg:#0a0b0d;--ink:#f3f3f1;--muted:#9d9d98;--line:#25272b;--panel:#131418;--panel2:#1b1d22;--red:#e5322d;--ok:#46c27c}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin-inline:auto}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between;padding-bottom:18px}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 8px;font-weight:700}
+h1 em{font-style:normal;color:var(--red)}
+.lead{margin:0;color:var(--muted);max-width:50ch}
+.nums{display:grid;grid-template-columns:repeat(4,auto);gap:4px 28px}
+.num b{display:block;font-size:28px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num span{font-size:13px;color:var(--muted)}
+.num.goal b{color:var(--red)}
+.fig{position:relative;height:clamp(460px,72vh,820px);border-radius:16px;overflow:hidden;background:#07080b;border:1px solid var(--line)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;background:rgba(14,15,18,.86);color:#f3f3f1;border:1px solid #34363c;border-radius:8px;padding:3px 9px 4px;font:600 13px/1.3 "IBM Plex Sans Arabic",sans-serif;white-space:nowrap;display:flex;gap:6px;align-items:center;backdrop-filter:blur(4px)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 6px var(--ok)}
+.tag.idle i{background:#8d8d88;box-shadow:none}
+.tag.prop{border-style:dashed;background:rgba(14,15,18,.6)}
+.tag.prop i{background:transparent;box-shadow:inset 0 0 0 1.5px #8d8d88}
+.tag .r{font-weight:500;color:#9d9d98}
+.tag.on{background:var(--red);border-color:var(--red)}
+.tag.on i{background:#fff;box-shadow:none}
+.tag.on .r{color:#fff}
+.tag.zone{background:transparent;border:0;color:#7d7f86;font-weight:500;font-size:12px;cursor:default;pointer-events:none;backdrop-filter:none;transform:translate(-50%,-50%)}
+.ctl{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:6px;flex-wrap:wrap}
+.ctl button{font:500 14px "IBM Plex Sans Arabic",sans-serif;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid #34363c;background:rgba(19,20,24,.85);color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button:focus-visible,.card:focus-visible,.tag:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hint{position:absolute;bottom:10px;inset-inline-end:12px;font-size:13px;color:var(--muted);background:rgba(19,20,24,.8);padding:3px 9px;border-radius:7px}
+.below{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;margin-top:22px}
+.sel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;border-top:3px solid var(--c,var(--red))}
+.sel h2{font-size:30px;line-height:1.15;margin:0 0 2px;font-weight:700}
+.sel .role{color:var(--muted);margin:0 0 16px}
+.sel dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0 0 16px}
+.sel dt{color:var(--muted);font-size:14px}
+.sel dd{margin:0;font-weight:500}
+.sel .did{margin:0;padding:14px 16px;border-radius:10px;background:var(--panel2)}
+.sel .did b{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.dept{grid-column:1/-1;font-size:14px;color:var(--muted);margin:6px 2px -2px}
+.card{text-align:start;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
+.card[aria-current=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.dot{width:12px;height:12px;border-radius:4px;background:var(--c);grid-row:span 2}
+.card.prop .dot{background:transparent;box-shadow:inset 0 0 0 2px #8d8d88}
+.card b{font-weight:600}
+.card small{font-size:13px;color:var(--muted)}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+@media(max-width:900px){.below{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,auto)}}
+@media(max-width:600px){.fig{height:min(74svh,560px)}.roster{grid-template-columns:minmax(0,1fr)}.tag{font-size:12px;padding:2px 7px}.tag .r,.tag.zone,.hint{display:none}}
+</style>
+
+<div class="band" dir="rtl"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>مقر <em>دي اوتو</em></h1>
+      <p class="lead">فريق ذكاء اصطناعي يشتغل على مدار الساعة: 8 موظفين شغالين و3 مكاتب جاهزة تنتظر موافقتك. اضغط أي موظف تشوف آخر شغله وموعد شغله الجاي.</p>
+    </div>
+    <div class="nums" aria-label="أرقام المتجر">
+      <div class="num goal"><b>1,000,000</b><span>الهدف بالريال</span></div>
+      <div class="num"><b>0</b><span>ريال مدفوع (7 أيام)</span></div>
+      <div class="num"><b>201</b><span>زيارة للمتجر (7 أيام)</span></div>
+      <div class="num"><b>2</b><span>إضافة للسلة</span></div>
+    </div>
+  </div>
+
+  <div class="fig" id="fig">
+    <canvas id="cv" aria-label="مقر دي اوتو ثلاثي الأبعاد بالليل وفيه موظفين الذكاء الاصطناعي"></canvas>
+    <div class="tags" id="tags"></div>
+    <div class="ctl">
+      <button id="v3" aria-pressed="true">منظر المقر</button>
+      <button id="vt" aria-pressed="false">من فوق</button>
+      <button id="vr">رجّع</button>
+    </div>
+    <div class="hint">اسحب للدوران، وكبّر بإصبعين أو بالعجلة</div>
+  </div>
+
+  <div class="below">
+    <section class="sel" id="sel" aria-live="polite"></section>
+    <div class="roster" id="roster"></div>
+  </div>
+  <p class="foot">الأرقام لقطة من سلة وBOARD والمهام المجدولة، 30 نوفمبر 2026 الساعة 10 مساءً. المواعيد الجاية تنحسب من وقتك الحين.</p>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+const AG=[
+ {id:'ceo',dep:'الإدارة التنفيذية',n:'الرئيس التنفيذي',r:'يوجّه الفريق ويراجع، والقرار عندك',c:'#e5322d',spec:{t:'manual'},last:'2026-11-30T19:05:00Z',now:true,at:[12.6,-8.6],
+  did:'يبني لك هذا المقر الحين. قبلها: ثبّت سعر الأجزاء العربية والإنجليزية على 36، وجهّز الأجزاء الإنجليزية 2 إلى 14 في سلة.'},
+ {id:'dir',dep:'الإدارة التنفيذية',n:'المدير اليومي',r:'مبيعات اليوم وجدولة المقاطع',c:'#d9d9d4',spec:{t:'daily',h:6,m:17},last:'2026-11-30T03:18:07Z',at:[6.4,-3.4],
+  did:'سحب مبيعات أمس والشهر وأرقام مقاطع البداية الجديدة (v2)، ونقل المسودات المتأخرة وخلّاها مسودات.'},
+ {id:'cmo',dep:'التسويق',n:'مدير التسويق',r:'التقرير الأسبوعي وبناء المقاطع',c:'#ff4a3d',spec:{t:'weekly',d:0,h:7,m:23},last:'2026-11-29T04:23:36Z',at:[-13.4,-7.8],
+  did:'التقرير الأسبوعي: 0 ريال مدفوع و182 زيارة. بنى 12 مقطع ألعاب جديد بالعربي والإنجليزي بدون رصيد، وهي مسودات من 30 نوفمبر إلى 2 ديسمبر.'},
+ {id:'score',dep:'التسويق',n:'لوحة المبيعات',r:'رسالة مبيعات يومية لك',c:'#f0a020',spec:{t:'daily',h:10,m:47},last:'2026-11-30T07:47:54Z',at:[-10.3,-7.8],
+  did:'7 أيام: 0 طلب مدفوع، 201 زيارة، 2 إضافة للسلة، وكود STOP ما انستخدم. أفضل مقطع أمس: عداد الدورات بالإنجليزي، 196 مشاهدة على تيك توك.'},
+ {id:'init',dep:'التسويق',n:'مساعد المبادرات',r:'الأيام الوطنية والتوعوية كل شهر',c:'#a77bdb',spec:{t:'monthly',day:1,h:8,m:47},last:'2026-11-01T05:48:36Z',at:[-7.2,-7.8],
+  did:'يجيب لك أول كل شهر المبادرات والأيام المرورية والوطنية، مع فكرة مقطع لكل وحدة ومصادرها.'},
+ {id:'copy',dep:'التسويق',n:'كاتب المحتوى',r:'الهوكات والكابشنات ونصوص الصوت',c:'#8d8d88',spec:{t:'manual'},prop:true,at:[-10.3,-4.4],
+  did:'مقترح. يكتب أول ثانية وكابشن ونص صوت كل مقطع، ويمرّرها على فحص الكابشن والتشكيل قبل ما توصل المسوّق. المسوّق الحين يسوي هذا كله لحاله.'},
+ {id:'cfo',dep:'المالية',n:'المدير المالي',r:'الإيراد والتعادل والتسعير',c:'#3fbf7f',spec:{t:'weekly',d:0,h:7,m:41},last:'2026-11-29T04:41:25Z',at:[-3.7,-7.6],
+  did:'الإيراد المدفوع 0 ريال. التعادل 15 جزء بالشهر بسعر 36. اقترح إنهاء سعر الإطلاق.'},
+ {id:'watch',dep:'العمليات',n:'المراقب',r:'يفحص النشر والطلبات كل 4 ساعات',c:'#2ec4c9',spec:{t:'every',hrs:4,m:51},last:'2026-11-30T17:51:49Z',at:[4.5,-7.2],
+  did:'طبيعي، بدون إشعار. صفر طلبات من 29 نوفمبر، والجزء 1 العربي لسا بـ19، ومهمة إرجاعه لـ36 جاهزة 1 ديسمبر الساعة 12:05 الفجر.'},
+ {id:'rnd',dep:'البحث والتطوير',n:'البحث والتطوير',r:'منتجات جديدة من طلب السوق',c:'#5b8ff0',spec:{t:'weekly',d:0,h:8,m:7},last:'2026-11-29T05:08:01Z',at:[0.6,5.4],
+  did:'جهّز «بوصلة الشتاء»: 8 شرائح وصورة متجر وملف PDF، تربط 6 مواقف شتوية بالأجزاء 10 و9 و14 و6 و8 و5. ما انرفع شي للحين.'},
+ {id:'hr',dep:'الموارد البشرية والتدريب',n:'مدرّب الفريق',r:'يراجع شغل الوكلاء ويدرّبهم',c:'#8d8d88',spec:{t:'manual'},prop:true,at:[-13.4,0.6],
+  did:'مقترح. كل أسبوع يراجع شغل كل وكيل مقابل RULES.md، ويطلع الأغلاط المتكررة مثل «كفر» وإعادة النشر، ويعدّل تعليمات الوكيل ويكتب الدرس في LESSONS.md، ويرفع لك تقييم كل وكيل في 5 أسطر.'},
+ {id:'pm',dep:'المنتج',n:'مدير المنتج',r:'صفحات المتجر والعروض',c:'#8d8d88',spec:{t:'manual'},prop:true,at:[-9.2,0.6],
+  did:'مقترح. مسؤول عن صفحات المنتجات في سلة: الصور والأوصاف وأمثلة من داخل الملف والتقييمات، ويتأكد إن كل سعر وعرض مكتوب صح في كل مكان. الحين يتعدّل المتجر من أكثر من وكيل.'}
+];
+const H=3600e3,RY=3*H;
+const fmt=new Intl.DateTimeFormat('ar-u-nu-latn-ca-gregory',{timeZone:'Asia/Riyadh',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
+const unit=(n,s,d,p)=>n===1?s:n===2?d:(n<=10?n+' '+p:n+' '+s);
+function span(ms){const m=Math.round(ms/6e4);if(m<60)return unit(Math.max(m,1),'دقيقة','دقيقتين','دقائق');const h=Math.round(m/60);if(h<48)return unit(h,'ساعة','ساعتين','ساعات');return unit(Math.round(h/24),'يوم','يومين','أيام')}
+function nextRun(s,now){
+ if(s.t==='manual')return null;
+ const L=new Date(now+RY),y=L.getUTCFullYear(),mo=L.getUTCMonth(),d=L.getUTCDate();
+ const at=(yy,mm,dd,h,mi)=>Date.UTC(yy,mm,dd,h,mi)-RY;
+ if(s.t==='daily'){let t=at(y,mo,d,s.h,s.m);if(t<=now)t+=24*H;return t}
+ if(s.t==='weekly'){let t=at(y,mo,d,s.h,s.m)+((s.d-L.getUTCDay()+7)%7)*24*H;if(t<=now)t+=7*24*H;return t}
+ if(s.t==='monthly'){let t=at(y,mo,s.day,s.h,s.m);if(t<=now)t=at(y,mo+1,s.day,s.h,s.m);return t}
+ if(s.t==='every'){for(let k=0;k<30;k++){const hh=L.getUTCHours()+k;if(hh%s.hrs!==0)continue;const t=at(y,mo,d,hh,s.m);if(t>now)return t}return null}
+}
+const pad=m=>String(m).padStart(2,'0');
+const sched=a=>a.prop?'كل أسبوع (مقترح)':a.id==='ceo'?'لما تكلمه في المحادثة':({daily:`كل يوم ${a.spec.h}:${pad(a.spec.m)} ص`,weekly:`كل أحد ${a.spec.h}:${pad(a.spec.m)} ص`,monthly:`أول كل شهر ${a.spec.h}:${pad(a.spec.m)} ص`,every:`كل ${a.spec.hrs} ساعات`})[a.spec.t];
+const idleOf=a=>!a.prop&&!a.now&&(Date.now()-Date.parse(a.last))>30*H;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* ---------- panels ---------- */
+const rosterEl=document.getElementById('roster'),selEl=document.getElementById('sel'),tagsEl=document.getElementById('tags'),fig=document.getElementById('fig');
+let cur='ceo';
+function renderRoster(){
+ const now=Date.now();let dep='',h='';
+ AG.forEach(a=>{if(a.dep!==dep){dep=a.dep;h+=`<div class="dept">${esc(dep)}</div>`}
+  const nx=nextRun(a.spec,now),st=a.prop?'مقترح، ينتظر موافقتك':a.now?'شغال الحين':nx?'الجاي بعد '+span(nx-now):'';
+  h+=`<button class="card${a.prop?' prop':''}" data-id="${a.id}" style="--c:${a.c}" aria-current="${a.id===cur}"><span class="dot"></span><b>${esc(a.n)}</b><small>${esc(st)}</small></button>`});
+ rosterEl.innerHTML=h;
+}
+function renderSel(){
+ const a=AG.find(x=>x.id===cur),now=Date.now(),nx=nextRun(a.spec,now);
+ selEl.style.setProperty('--c',a.c);
+ const last=a.prop?'ما اشتغل للحين':a.now?'الحين':`${esc(fmt.format(new Date(a.last)))} <span style="color:var(--muted)">(قبل ${esc(span(now-Date.parse(a.last)))})</span>`;
+ const next=nx?`${esc(fmt.format(new Date(nx)))} <span style="color:var(--muted)">(بعد ${esc(span(nx-now))})</span>`:(a.prop?'بعد موافقتك':'لما تطلب');
+ selEl.innerHTML=`<h2>${esc(a.n)}</h2><p class="role">${esc(a.dep)}. ${esc(a.r)}</p>
+ <dl><dt>يشتغل</dt><dd>${esc(sched(a))}</dd><dt>آخر شغل</dt><dd>${last}</dd><dt>الجاي</dt><dd>${next}</dd>
+ <dt>الحالة</dt><dd>${a.prop?'مقترح، مو مفعّل':a.now?'يشتغل الحين':'آخر تشغيل نجح'}</dd></dl>
+ <p class="did"><b>${a.prop?'وش بيسوي':'آخر شي سوّاه'}</b>${esc(a.did)}</p>`;
+}
+rosterEl.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)select(b.dataset.id,true)});
+
+/* ---------- 3D ---------- */
+const cv=document.getElementById('cv');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const people={},tagEls={},spin=[];
+let ok=!!window.THREE,renderer,scene,camera,controls,composer,anim=null,topV=false;
+if(ok){try{
+renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+renderer.setPixelRatio(Math.min(1.75,devicePixelRatio||1));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+scene=new THREE.Scene();scene.background=new THREE.Color('#06070a');scene.fog=new THREE.Fog('#06070a',60,190);
+camera=new THREE.PerspectiveCamera(34,1,0.1,400);
+controls=new THREE.OrbitControls(camera,cv);
+Object.assign(controls,{enableDamping:true,maxPolarAngle:1.32,minDistance:6,maxDistance:70,enablePan:true});
+scene.add(new THREE.HemisphereLight(0x9fb2d8,0x0b0b0e,0.32));
+scene.add(new THREE.AmbientLight(0xffffff,0.07));
+const moon=new THREE.DirectionalLight(0xbfd0ff,0.55);moon.position.set(-14,24,16);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);
+Object.assign(moon.shadow.camera,{left:-22,right:22,top:16,bottom:-16,near:1,far:70});moon.shadow.bias=-0.0006;scene.add(moon);
+[[-10,-6],[-2,-6],[6,-5],[-10,2],[3,6],[12.6,1.6],[12.6,-8]].forEach(([x,z])=>{const l=new THREE.PointLight(0xffd8b0,0.55,13,2);l.position.set(x,3.2,z);scene.add(l)});
+const MC={};const M=(c,o)=>{const k=c+JSON.stringify(o||{});return MC[k]||(MC[k]=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o||{})))};
+const E=(c,i)=>M('#000',{emissive:c,emissiveIntensity:i==null?1.6:i});
+const add=(p,o,x,y,z,ry)=>{o.position.set(x,y,z);if(ry)o.rotation.y=ry;o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const bx=(p,w,h,d,m,x,y,z,ry)=>add(p,new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof m==='string'?M(m):m),x,y,z,ry);
+const cy=(p,r1,r2,h,m,x,y,z,s)=>add(p,new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,s||24),typeof m==='string'?M(m):m),x,y,z);
+const sp=(p,r,m,x,y,z)=>add(p,new THREE.Mesh(new THREE.SphereGeometry(r,24,16),typeof m==='string'?M(m):m),x,y,z);
+function ctex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const f=()=>{draw(c.getContext('2d'),w,h);t.needsUpdate=true};f();document.fonts&&document.fonts.ready.then(f);return t}
+const FONT='"IBM Plex Sans Arabic", sans-serif';
+
+/* city */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const winTex=[0,1,2].map(k=>ctex(64,128,(g,w,h)=>{g.fillStyle='#0b0d12';g.fillRect(0,0,w,h);for(let y=4;y<h;y+=8)for(let x=3;x<w;x+=7){const r=rnd();if(r<.42){g.fillStyle=r<.06?'#9fc8ff':r<.3?'#ffd59a':'#ffeccc';g.globalAlpha=.55+r;g.fillRect(x,y,4,5)}}g.globalAlpha=1}));
+winTex.forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping});
+const cityG=new THREE.Group();scene.add(cityG);
+function tower(x,z,w,d,h){const t=winTex[Math.floor(rnd()*3)].clone();t.needsUpdate=true;t.repeat.set(Math.max(1,w/2.2),Math.max(1,h/3.5));
+ const m=new THREE.MeshStandardMaterial({color:'#0d0f14',roughness:.6,emissive:'#ffffff',emissiveMap:t,emissiveIntensity:.9});
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,h/2-46,z);cityG.add(o);
+ if(rnd()<.35){const b=new THREE.Mesh(new THREE.SphereGeometry(.35,8,6),E('#ff2a20',3));b.position.set(x,h-46+.5,z);cityG.add(b)}}
+for(let i=0;i<60;i++)tower(-110+rnd()*220,-48-rnd()*80,6+rnd()*10,6+rnd()*10,22+rnd()*58);
+for(let i=0;i<40;i++)tower(-48-rnd()*80,-40+rnd()*110,6+rnd()*10,6+rnd()*10,22+rnd()*54);
+for(let i=0;i<30;i++)tower(-110+rnd()*220,40+rnd()*60,6+rnd()*10,6+rnd()*10,20+rnd()*40);
+for(let i=0;i<30;i++)tower(40+rnd()*70,-40+rnd()*90,6+rnd()*10,6+rnd()*10,20+rnd()*45);
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(500,500),M('#05060a'));gnd.rotation.x=-Math.PI/2;gnd.position.y=-46;scene.add(gnd);
+
+/* floor plate */
+bx(scene,34,.6,23,'#101115',0,-.31,0);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(34,23),M('#1a1b1f',{roughness:.28,metalness:.25}));fl.rotation.x=-Math.PI/2;fl.position.y=.001;fl.receiveShadow=true;scene.add(fl);
+[[-8.3,-5.2,15.6,8.6,'#202126'],[-11.2,.6,7.6,3.6,'#1f2024'],[2.6,6.1,10.4,8.4,'#1d1e22'],[-13.6,7.6,6.4,5.4,'#24221f']].forEach(([x,z,w,d,c])=>bx(scene,w,.02,d,c,x,.012,z));
+/* glass curtain walls with mullions */
+const glass=new THREE.MeshStandardMaterial({color:'#8fb6cc',transparent:true,opacity:.1,roughness:.05,metalness:.1,depthWrite:false});
+const mul=M('#16181c',{roughness:.4,metalness:.6});
+bx(scene,34,3.6,.05,glass,0,1.8,-11.45);bx(scene,.05,3.6,23,glass,-16.95,1.8,0);
+for(let x=-17;x<=17.01;x+=2.83)bx(scene,.12,3.6,.12,mul,x,1.8,-11.45);
+for(let z=-11.5;z<=11.51;z+=2.875)bx(scene,.12,3.6,.12,mul,-16.95,1.8,z);
+bx(scene,34,.12,.14,mul,0,3.6,-11.45);bx(scene,.14,.12,23,mul,-16.95,3.6,0);
+const led=E('#ff2a20',2.4);bx(scene,33.6,.04,.06,led,0,.03,-11.25);bx(scene,.06,.04,22.6,led,-16.75,.03,0);
+
+/* logo monolith */
+const logoT=ctex(1024,640,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.textAlign='center';g.direction='rtl';
+ g.shadowColor='#ff2a20';g.shadowBlur=30;g.fillStyle='#fff';g.font=`700 210px ${FONT}`;g.fillText('دي اوتو',w/2,330);
+ g.shadowBlur=0;g.fillStyle='#e5322d';g.fillRect(w/2-170,380,340,10);g.fillStyle='#cfcfcf';g.font=`500 64px ${FONT}`;g.fillText('ما نعلمك، إحنا نفهمك',w/2,500)});
+bx(scene,5.4,3.3,.5,'#0a0a0b',0,1.68,-10.85);
+const lf=new THREE.Mesh(new THREE.PlaneGeometry(5.2,3.25),new THREE.MeshStandardMaterial({color:'#000',emissive:'#fff',emissiveMap:logoT,emissiveIntensity:1.05,roughness:.5}));lf.position.set(0,1.68,-10.59);scene.add(lf);
+bx(scene,5.6,.05,.6,led,0,.03,-10.4);
+
+/* furniture */
+function chair(p,x,z,ry,col){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry||0;
+ cy(g,.26,.26,.04,'#2a2b30',0,.04,0,5);cy(g,.03,.03,.4,'#55575d',0,.24,0);bx(g,.52,.09,.5,col||'#141417',0,.47,0);bx(g,.52,.62,.08,col||'#141417',0,.84,.25);bx(g,.4,.03,.04,'#e5322d',0,1.12,.29);p.add(g);return g}
+function person(p,a){
+ const gh=a.prop?{transparent:true,opacity:.22,depthWrite:false}:null;
+ const g=new THREE.Group(),shirt=M(a.id==='ceo'?'#121214':a.prop?'#9a9a96':a.c,gh),skin=M('#c99a76',gh),pants=M('#1d1d21',gh);
+ bx(g,.36,.13,.46,pants,0,.53,-.18);bx(g,.3,.46,.12,pants,0,.27,-.42);
+ const torso=new THREE.Group();torso.position.set(0,.58,0);g.add(torso);
+ cy(torso,.17,.21,.56,shirt,0,.3,0);sp(torso,.17,shirt,0,.58,0);
+ if(a.id==='ceo'){bx(torso,.12,.3,.02,'#f2f2f0',0,.42,-.185);bx(torso,.05,.26,.02,'#e5322d',0,.42,-.2)}
+ const head=sp(torso,.15,skin,0,.8,-.02),hair=sp(torso,.156,M('#17140f',gh),0,.85,.02);hair.scale.set(1,.7,1);
+ const arms=[];[-1,1].forEach(s=>{const sh=new THREE.Group();sh.position.set(s*.23,.5,0);torso.add(sh);bx(sh,.09,.09,.46,shirt,0,0,-.23);sp(sh,.055,skin,0,0,-.47);sh.rotation.x=.55;arms.push(sh)});
+ g.traverse(o=>{if(o.isMesh){o.userData.agent=a.id;if(a.prop)o.castShadow=false}});
+ p.add(g);return {g,torso,head,arms}
+}
+function desk(a){
+ const [x,z]=a.at,g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const big=a.id==='ceo',w=big?2.6:1.9,multi=a.id==='watch';
+ bx(g,w,.07,big?1.1:.9,M(big?'#0f0f11':'#ecebe7',{roughness:.25,metalness:big?.4:0}),0,.76,0);
+ [-1,1].forEach(s=>bx(g,.06,.74,big?1:.8,'#0c0c0e',s*(w/2-.06),.37,0));
+ const scr=M('#000',{emissive:a.prop?'#2a2b30':a.c,emissiveIntensity:a.prop?.4:1.35,roughness:.3});
+ (multi?[-.66,0,.66]:big?[-.36,.36]:[0]).forEach((mx,i,arr)=>{const ry=arr.length>1?(i-(arr.length-1)/2)*-.3:0;cy(g,.025,.025,.25,'#3a3b40',mx,.92,-.28);bx(g,.64,.4,.04,'#0d0e11',mx,1.18,-.3,ry);bx(g,.58,.34,.01,scr,mx,1.18,-.277,ry)});
+ bx(g,.48,.03,.16,'#2a2b30',0,.81,.08);
+ if(idleOf(a))cy(g,.05,.04,.11,'#f4f4f2',.6,.86,.14);
+ if(a.prop){const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.3,.12),E('#e5322d',1.4));sg.rotation.x=-Math.PI/2;sg.position.set(0,.8,.32);g.add(sg)}
+ chair(g,0,.62,0,big?'#1b1b1e':null);
+ const pp=person(g,a);pp.g.position.set(0,0,.58);
+ people[a.id]=Object.assign(pp,{a,idle:idleOf(a)||!!a.prop,ph:rnd()*6,lift:['score','cfo','pm'].includes(a.id)?1.15:.45});
+ if(people[a.id].idle){pp.torso.rotation.x=.18;pp.arms.forEach(s=>s.rotation.x=1.25)}
+ const pl=bx(g,w*.9,.04,.12,E('#fff2dc',1.1),0,3.1,0);pl.castShadow=false;
+}
+AG.forEach(desk);
+const plant=(x,z,s)=>{cy(scene,.26*s,.2*s,.5*s,'#2a2b30',x,.25*s,z);sp(scene,.48*s,'#2e6b3b',x,.85*s,z);sp(scene,.34*s,'#3d8a4c',x+.18*s,1.15*s,z-.1*s);sp(scene,.3*s,'#2f7a40',x-.2*s,1.05*s,z+.12*s)};
+[[16,-10.8,1.2],[-16.3,-10.8,1.3],[-16.3,10.6,1.1],[8.4,10.6,1],[-6,-10.7,1],[16,10.6,1.1],[-16.3,-1.6,1]].forEach(p=>plant(...p));
+
+/* CEO glass office + boardroom */
+const pane=(w,h,x,z,ry)=>{bx(scene,w,h,.04,glass,x,h/2,z,ry);bx(scene,w,.05,.08,mul,x,h,z,ry);bx(scene,w,.05,.08,mul,x,.025,z,ry)};
+pane(8,3.2,13,-4.6);pane(6.9,3.2,9,-8.05,Math.PI/2);
+pane(8,3.2,13,-3.2);pane(10,3.2,9,1.8,Math.PI/2);pane(8,3.2,13,6.8);
+bx(scene,2.4,1.1,.6,'#0c0c0e',15.6,.55,-9.4);bx(scene,1.6,.42,.8,'#1b1b1e',15.4,.21,-6.6);
+bx(scene,4.6,.09,1.6,M('#0e0e10',{roughness:.2,metalness:.5}),12.6,.78,1.6);[-1.8,1.8].forEach(s=>bx(scene,.12,.74,1.2,'#0b0b0d',12.6+s,.37,1.6));
+[-1.5,-.5,.5,1.5].forEach(dx=>{chair(scene,12.6+dx,.5,Math.PI);chair(scene,12.6+dx,2.7,0)});chair(scene,10,1.6,-Math.PI/2);
+const goalT=ctex(1024,576,(g,w,h)=>{g.fillStyle='#050507';g.fillRect(0,0,w,h);g.fillStyle='#e5322d';g.fillRect(0,0,w,8);g.textAlign='center';g.direction='rtl';
+ g.fillStyle='#9a9a96';g.font=`500 44px ${FONT}`;g.fillText('الهدف',w/2,110);g.fillStyle='#fff';g.font=`700 150px ${FONT}`;g.fillText('1,000,000',w/2,265);g.fillStyle='#bdbdb8';g.font=`500 44px ${FONT}`;g.fillText('ريال',w/2,335);
+ g.fillStyle='#222';g.fillRect(140,395,744,18);g.fillStyle='#e5322d';g.fillRect(884-6,395,6,18);g.fillStyle='#9a9a96';g.font=`500 38px ${FONT}`;g.fillText('اليوم 0 ريال، 201 زيارة في 7 أيام',w/2,490)});
+const gs=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.9),new THREE.MeshStandardMaterial({color:'#000',emissive:'#fff',emissiveMap:goalT,emissiveIntensity:.95}));gs.position.set(16.9,1.7,1.6);gs.rotation.y=-Math.PI/2;scene.add(gs);
+bx(scene,.1,2.1,3.6,'#0b0b0d',16.97,1.7,1.6);
+
+/* ops video wall */
+const wallT=[0,1,2,3,4,5].map(k=>ctex(256,144,(g,w,h)=>{g.fillStyle='#04121a';g.fillRect(0,0,w,h);g.strokeStyle='#0f3a44';g.lineWidth=1;for(let i=1;i<6;i++){g.beginPath();g.moveTo(0,i*24);g.lineTo(w,i*24);g.stroke()}
+ g.strokeStyle=k===2?'#e5322d':'#2ec4c9';g.lineWidth=4;g.beginPath();let y=100;for(let x=0;x<=w;x+=16){y=Math.max(20,Math.min(130,y+(rnd()-.5)*40));x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+ g.fillStyle='#cfeff1';g.font=`600 22px ${FONT}`;g.textAlign='right';g.fillText(['النشر','الطلبات','المدفوع','الزيارات','تيك توك','إنستغرام'][k],w-10,28)}));
+wallT.forEach((t,i)=>{const s=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.84),new THREE.MeshStandardMaterial({color:'#000',emissive:'#fff',emissiveMap:t,emissiveIntensity:1}));s.position.set(3.0+(i%3)*1.56,1.25+Math.floor(i/3)*.9,-10.98);scene.add(s)});
+bx(scene,4.9,1.95,.12,'#0b0b0d',4.56,1.7,-11.08);
+
+/* R&D: car on a turntable */
+const tt=new THREE.Group();tt.position.set(4.6,0,6.4);scene.add(tt);
+cy(tt,2.3,2.4,.16,M('#121316',{roughness:.3,metalness:.6}),0,.08,0,48);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.36,.035,8,96),E('#ff2a20',2.6));ring.rotation.x=Math.PI/2;ring.position.y=.17;tt.add(ring);
+const car=new THREE.Group();car.position.y=.16;tt.add(car);spin.push(car);
+const paint=M('#e5322d',{roughness:.22,metalness:.65}),dark=M('#0b0c0f',{roughness:.15,metalness:.6});
+bx(car,3.3,.36,1.45,paint,0,.42,0);bx(car,1.0,.2,1.4,paint,1.05,.66,0);bx(car,.9,.16,1.4,paint,-1.15,.64,0);
+bx(car,1.55,.42,1.26,dark,-.12,.82,0);bx(car,1.25,.08,1.2,paint,-.18,1.06,0);
+bx(car,.3,.06,1.36,dark,-1.5,.8,0);
+[[1.05,.66],[1.05,-.66],[-1.05,.66],[-1.05,-.66]].forEach(([wx,wz])=>{const w=cy(car,.33,.33,.24,'#0a0a0c',wx,.33,wz);w.rotation.x=Math.PI/2;const r=cy(car,.2,.2,.25,M('#9ea2aa',{metalness:.9,roughness:.25}),wx,.33,wz);r.rotation.x=Math.PI/2});
+[.5,-.5].forEach(s=>{bx(car,.04,.08,.34,E('#ffffff',3),1.66,.5,s);bx(car,.04,.07,.4,E('#ff1a10',3),-1.66,.52,s)});
+bx(car,.04,.04,1.1,E('#ff1a10',2.5),-1.66,.6,0);
+
+/* reception + lounge */
+for(let i=0;i<7;i++){const a=-.9+i*.3;bx(scene,.7,1.05,.32,M('#ecebe7',{roughness:.25}),-3.2+Math.sin(a)*2.2,.53,8.6-Math.cos(a)*1.2,a)}
+bx(scene,3.6,.03,.06,led,-3.2,.98,7.2);
+bx(scene,3.2,.45,1,'#2b2c31',-13.8,.23,10);bx(scene,3.2,.6,.24,'#2b2c31',-13.8,.65,10.45);bx(scene,1,.45,2.4,'#2b2c31',-15.9,.23,8.6);
+bx(scene,1.4,.36,.8,M('#121214',{roughness:.2,metalness:.5}),-13.6,.18,8.3);cy(scene,.06,.05,.1,'#e5322d',-13.8,.42,8.3);
+bx(scene,.7,1.3,.55,'#0f0f11',-10.4,.65,10.6);bx(scene,.5,.1,.3,E('#ff2a20',1.6),-10.4,1.15,10.32);
+
+/* zone + agent labels */
+const zones=[['الإدارة التنفيذية',[12.6,.05,-6]],['غرفة الاجتماعات',[12.6,.05,5.3]],['التسويق',[-10.3,.05,-3]],['المالية',[-3.7,.05,-5.6]],['العمليات',[4.5,.05,-5.2]],['البحث والتطوير',[1.2,.05,9.4]],['الموارد البشرية والتدريب',[-13.4,.05,2.6]],['المنتج',[-9.2,.05,2.6]],['الاستقبال',[-3.2,.05,10.6]],['الاستراحة',[-13.6,.05,6]]]
+ .map(([t,p])=>{const e=document.createElement('div');e.className='tag zone';e.textContent=t;tagsEl.appendChild(e);return {el:e,v:new THREE.Vector3(...p)}});
+AG.forEach(a=>{const e=document.createElement('button');e.className='tag'+(people[a.id].idle?' idle':'')+(a.prop?' prop':'');e.innerHTML=`<i></i><span>${esc(a.n)}</span>${a.prop?'<span class="r">مقترح</span>':''}`;e.addEventListener('click',()=>select(a.id,true));tagsEl.appendChild(e);tagEls[a.id]=e});
+
+/* bloom */
+if(THREE.EffectComposer&&THREE.UnrealBloomPass){composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(512,512),.55,.5,.82))}
+
+/* views */
+const HOME={p:new THREE.Vector3(1,20,24),t:new THREE.Vector3(-.6,0,-1.4)},HM={p:new THREE.Vector3(27,30,-.8),t:new THREE.Vector3(-1.5,0,-.8)},home=()=>fig.clientWidth<600?HM:HOME,TOP={p:new THREE.Vector3(-.2,44,.6),t:new THREE.Vector3(-.2,0,0)};
+camera.position.set(reduce?home().p.x:44,reduce?home().p.y:52,reduce?home().p.z:58);controls.target.copy(home().t);
+function fly(p,t,ms){if(reduce){camera.position.copy(p);controls.target.copy(t);return}anim={p0:camera.position.clone(),t0:controls.target.clone(),p,t,s:performance.now(),d:ms||1000}}
+function setTop(v){topV=v;document.getElementById('vt').setAttribute('aria-pressed',v);document.getElementById('v3').setAttribute('aria-pressed',!v);controls.maxPolarAngle=v?.02:1.32;fly(v?TOP.p:home().p,v?TOP.t:home().t)}
+document.getElementById('vt').onclick=()=>setTop(true);
+document.getElementById('v3').onclick=()=>setTop(false);
+document.getElementById('vr').onclick=()=>setTop(false);
+window.__focus=id=>{const w=new THREE.Vector3();people[id].head.getWorldPosition(w);const t=new THREE.Vector3(w.x,.9,w.z);topV?fly(new THREE.Vector3(w.x,24,w.z+.3),t):fly(new THREE.Vector3(w.x+3.6,4.8,w.z+5.6),t)};
+fly(home().p,home().t,2600);
+
+/* picking */
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
+cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,camera);const hit=ray.intersectObjects(scene.children,true).find(h=>h.object.userData.agent);if(hit)select(hit.object.userData.agent,true)});
+
+/* size */
+function size(){const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);composer&&composer.setSize(w,h);camera.aspect=w/h;camera.fov=w<600?50:34;camera.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(fig);size();
+
+/* loop */
+const v=new THREE.Vector3(),hw=new THREE.Vector3();
+function place(el,vec){v.copy(vec).project(camera);if(v.z>1||Math.abs(v.x)>1.1||Math.abs(v.y)>1.1){el.style.display='none';return}el.style.display='';el.style.left=((v.x+1)/2*fig.clientWidth)+'px';el.style.top=((1-v.y)/2*fig.clientHeight)+'px'}
+function tick(now){
+ if(anim){const k=Math.min(1,(now-anim.s)/anim.d),e=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;camera.position.lerpVectors(anim.p0,anim.p,e);controls.target.lerpVectors(anim.t0,anim.t,e);if(k>=1)anim=null}
+ controls.update();const t=now/1000;
+ if(!reduce){
+  for(const id in people){const p=people[id];
+   if(p.idle)p.torso.rotation.z=Math.sin(t*.6+p.ph)*.03;
+   else{p.arms[0].rotation.x=.55+Math.sin(t*9+p.ph)*.07;p.arms[1].rotation.x=.55+Math.sin(t*9+p.ph+1.7)*.07;p.torso.rotation.x=Math.sin(t*.8+p.ph)*.02}}
+  people.watch.head.parent.rotation.y=Math.sin(t*.7)*.35;
+  spin.forEach(s=>s.rotation.y=t*.25);
+ }
+ composer?composer.render():renderer.render(scene,camera);
+ for(const id in people){people[id].head.getWorldPosition(hw);hw.y+=people[id].lift;place(tagEls[id],hw)}
+ zones.forEach(z=>place(z.el,z.v));
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+}catch(err){ok=false;console.error(err)}}
+if(!ok){fig.innerHTML='<p style="padding:24px;margin:0">المتصفح ما شغّل المنظر الثلاثي الأبعاد. تفاصيل الفريق كلها تحت.</p>';fig.style.height='auto'}
+
+function select(id,focus){cur=id;renderRoster();renderSel();for(const k in tagEls)tagEls[k].classList.toggle('on',k===id);if(focus&&ok&&window.__focus)window.__focus(id)}
+select('ceo',false);
+setInterval(()=>{renderRoster();renderSel()},60000);
+}
+</script>
