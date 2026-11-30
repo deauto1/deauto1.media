@@ -8,12 +8,13 @@
 | DEAUTO_en_pause1_vo.mp4 | EN pause challenge 1 + voice (James) | ref 2 | نشر 28/11 20:00 IG+TT+Threads |
 | DEAUTO_ar_goal.mp4 | comment-goal «300 تعليق = نكشف كود» (repeat of our best TikTok, 22.4K) | own recap | نشر 28/11 21:00 IG+TT+Threads |
 | DEAUTO_en_goal.mp4 | EN comment goal | own recap | نشر 28/11 22:30 IG+TT+Threads |
-| DEAUTO_en_ill_vo.mp4 | EN illusion + voice | ref 3 | مجدول 29/11 13:00 IG+TT+Threads |
-| DEAUTO_en_rpm_vo.mp4 | EN RPM pause + voice | ref 2 | مجدول 29/11 18:00 IG+TT+Threads |
-| DEAUTO_en_odd_vo.mp4 | EN find-it + voice | ref 1 | مجدول 29/11 22:00 IG+TT+Threads |
+| DEAUTO_en_ill_vo.mp4 | EN illusion + voice | ref 3 | نشر 29/11 13:00 IG+TT+Threads |
+| DEAUTO_en_rpm_vo.mp4 | EN RPM pause + voice | ref 2 | نشر 29/11 18:00 IG+TT+Threads |
+| DEAUTO_en_odd_vo.mp4 | EN find-it + voice | ref 1 | نشر 29/11 22:00 IG+TT+Threads |
 
-ما فيه ولا مقطع «جاهز» (29/11 06:20). الخانات الفاضية تبقى فاضية.
-- 29/11 16:00 — DEAUTO_en_ladder_tires.mp4 (EN, James VO, refs 5+6: BAD→BEST ladder + rhythm meter + karaoke) → IG Reel + TT + Threads · Metricool id 446080223 · Part 10
+ما فيه ولا مقطع «جاهز» (30/11 06:20). الخانات الفاضية تبقى فاضية.
+مسودات 29/11 فات وقتها وانتقلت (باقية مسودات، تنتظر صوت): new_ill → 3/12 12:00 (id 447126958) · new_rpm → 3/12 16:00 (id 447126973) · new_odd → 3/12 18:15 (id 447126984).
+- نشر 29/11 16:00 — DEAUTO_en_ladder_tires.mp4 (EN, James VO, refs 5+6: BAD→BEST ladder + rhythm meter + karaoke) → IG Reel + TT + Threads · Metricool id 446080223 · Part 10
 
 ## دفعة v3 (CMO 29/11) — مسودات تنتظر تعليق صوتي (قاعدة 18). لا تُنشر صامتة
 النصوص: `SCRIPTS_v3.md` · الكابشنات: `captions_v3.py` · IG Reel + TikTok + Threads

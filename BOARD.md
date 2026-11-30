@@ -578,3 +578,5 @@ Owner direction: no more info content; videos now explain who and what DE AUTO i
   - [ ] **[عبدالله]** افتح الصفحة الرئيسية وتأكد إن الصور الثلاث ظاهرة.
 - 2026-11-29 [CMO] Sales scoreboard: 7 days (22-28 Nov) 0 paid orders / 0 SAR (2 free Part 1 orders, 23-24 Nov); funnel 182 visits, 2 ATC, 3 checkouts, 2 orders; yesterday 5 visits, 0 ATC. STOP coupon: 0 orders. Part 1 back to 36 from 1 Dec. Best yesterday: IG brakes «هوبات ولا فحمات» 1,286 (TT 266); pause challenge IG 203 / TT 165. Rec: today's pause challenge on brakes (Part 9), reward frame shows STOP + Part 9 on screen only.
 - 29/11 22:52 [CMO] أول تفاعل حقيقي على تحدي الإبرة (EN rpm، تيك توك، 132 مشاهدة): حساب «IBM» وقّف الإبرة صح ونزّل لقطة الكود STOP كتعليق. اقترحت على عبدالله يرد ويثبّت التعليق (دليل اجتماعي). الكود STOP فعّال في سلة.
+
+- 30/11 06:20 [المدير] مدفوع 0 · STOP 0 · ما فيه مقطع v2 جاهز، ما انجدول شي. مسودات 29/11 (new_ill/rpm/odd) انتقلت إلى 3/12 12:00 و16:00 و18:15 وباقية مسودات (ids 447126958 / 447126973 / 447126984). مقطعا «300 تعليق» (عربي وإنجليزي) ما ظهرا في تحليلات تيك توك؛ يتأكد منهما من التطبيق. القرار المنتظر من عبدالله: ≈1,720 كريدت لـ15 مقطع.
