@@ -22,14 +22,14 @@
 | file | format | lesson | status |
 |---|---|---|---|
 | DEAUTO_ar_fit.mp4 | تحدي التوقيف 3 «ركّب الإطار» + STOP | ref 2 | ⛔ مسودة 4/12 12:00 (كانت 30/11) · id 448793432 · تنتظر موافقة الكريدت |
-| DEAUTO_en_cafe.mp4 | illusion «are the lines tilted?» | ref 3 | ⛔ مسودة 4/12 16:00 (كانت 30/11) · id 448793446 · تنتظر موافقة الكريدت |
+| DEAUTO_en_cafe.mp4 | illusion «are the lines tilted?» | ref 3 | ✅ _vo · نشر 4/12 16:00 · id 450134112 |
 | DEAUTO_ar_wall.mp4 | تحدي التوقيف 4 «قبل الجدار» + STOP | ref 2 | ⛔ مسودة 5/12 12:00 (كانت 30/11) · id 448793468 · تنتظر موافقة الكريدت |
-| DEAUTO_en_nut.mp4 | find the missing nut 5s | ref 1+2 | ⛔ مسودة 4/12 18:15 (كانت 30/11) · id 448793454 · تنتظر موافقة الكريدت |
+| DEAUTO_en_nut.mp4 | find the missing nut 5s | ref 1+2 | ✅ _vo · نشر 4/12 18:15 · id 450134176 |
 | DEAUTO_ar_wagon.mp4 | خدعة «الإطار يلف بالعكس» | ref 3 | ⛔ مسودة 1/12 12:00 · id 446088465 · تنتظر موافقة الكريدت |
-| DEAUTO_en_cups.mp4 | follow the key A/B/C | comments | ⛔ مسودة 1/12 16:00 · id 446088480 · تنتظر موافقة الكريدت |
+| DEAUTO_en_cups.mp4 | follow the key A/B/C | comments | ✅ _vo · نشر 3/12 21:00 · id 450134256 |
 | DEAUTO_ar_cafe.mp4 | خدعة «الخطوط مايلة» | ref 3 | ⛔ مسودة 1/12 18:15 · id 446088493 · تنتظر موافقة الكريدت |
-| DEAUTO_en_fit.mp4 | pause challenge 3 wheel + STOP | ref 2 | ⛔ مسودة 1/12 21:00 · id 446088502 · تنتظر موافقة الكريدت |
+| DEAUTO_en_fit.mp4 | pause challenge 3 wheel + STOP | ref 2 | ✅ _vo · نشر 5/12 21:00 · id 450134322 |
 | DEAUTO_ar_nut.mp4 | «لقيتها؟» مسمار ناقص | ref 1+2 | ⛔ مسودة 2/12 12:00 · id 446088512 · تنتظر موافقة الكريدت |
-| DEAUTO_en_wall.mp4 | pause challenge 4 wall + STOP | ref 2 | ⛔ مسودة 2/12 16:00 · id 446088521 · تنتظر موافقة الكريدت |
+| DEAUTO_en_wall.mp4 | pause challenge 4 wall + STOP | ref 2 | ✅ _vo · نشر 2/12 16:00 · id 450133916 |
 | DEAUTO_ar_cups.mp4 | «وين المفتاح؟» | comments | ⛔ مسودة 2/12 18:15 · id 446088528 · تنتظر موافقة الكريدت |
-| DEAUTO_en_wagon.mp4 | illusion «spinning backwards?» | ref 3 | ⛔ مسودة 2/12 21:00 · id 446088533 · تنتظر موافقة الكريدت |
+| DEAUTO_en_wagon.mp4 | illusion «spinning backwards?» | ref 3 | ✅ _vo · نشر 2/12 21:00 · id 450133971 |
