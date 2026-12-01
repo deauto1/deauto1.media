@@ -12,7 +12,7 @@
 | DEAUTO_en_rpm_vo.mp4 | EN RPM pause + voice | ref 2 | نشر 29/11 18:00 IG+TT+Threads |
 | DEAUTO_en_odd_vo.mp4 | EN find-it + voice | ref 1 | نشر 29/11 22:00 IG+TT+Threads |
 
-ما فيه ولا مقطع «جاهز» (30/11 06:20). الخانات الفاضية تبقى فاضية.
+ما فيه ولا مقطع «جاهز» (1/12 06:25). الخانات الفاضية تبقى فاضية.
 مسودات 29/11 فات وقتها وانتقلت (باقية مسودات، تنتظر صوت): new_ill → 3/12 12:00 (id 447126958) · new_rpm → 3/12 16:00 (id 447126973) · new_odd → 3/12 18:15 (id 447126984).
 - نشر 29/11 16:00 — DEAUTO_en_ladder_tires.mp4 (EN, James VO, refs 5+6: BAD→BEST ladder + rhythm meter + karaoke) → IG Reel + TT + Threads · Metricool id 446080223 · Part 10
 
@@ -21,10 +21,10 @@
 
 | file | format | lesson | status |
 |---|---|---|---|
-| DEAUTO_ar_fit.mp4 | تحدي التوقيف 3 «ركّب الإطار» + STOP | ref 2 | ⛔ مسودة 30/11 12:00 · id 446088232 · تنتظر موافقة الكريدت |
-| DEAUTO_en_cafe.mp4 | illusion «are the lines tilted?» | ref 3 | ⛔ مسودة 30/11 16:00 · id 446088425 · تنتظر موافقة الكريدت |
-| DEAUTO_ar_wall.mp4 | تحدي التوقيف 4 «قبل الجدار» + STOP | ref 2 | ⛔ مسودة 30/11 18:15 · id 446088430 · تنتظر موافقة الكريدت |
-| DEAUTO_en_nut.mp4 | find the missing nut 5s | ref 1+2 | ⛔ مسودة 30/11 21:00 · id 446088456 · تنتظر موافقة الكريدت |
+| DEAUTO_ar_fit.mp4 | تحدي التوقيف 3 «ركّب الإطار» + STOP | ref 2 | ⛔ مسودة 4/12 12:00 (كانت 30/11) · id 448793432 · تنتظر موافقة الكريدت |
+| DEAUTO_en_cafe.mp4 | illusion «are the lines tilted?» | ref 3 | ⛔ مسودة 4/12 16:00 (كانت 30/11) · id 448793446 · تنتظر موافقة الكريدت |
+| DEAUTO_ar_wall.mp4 | تحدي التوقيف 4 «قبل الجدار» + STOP | ref 2 | ⛔ مسودة 5/12 12:00 (كانت 30/11) · id 448793468 · تنتظر موافقة الكريدت |
+| DEAUTO_en_nut.mp4 | find the missing nut 5s | ref 1+2 | ⛔ مسودة 4/12 18:15 (كانت 30/11) · id 448793454 · تنتظر موافقة الكريدت |
 | DEAUTO_ar_wagon.mp4 | خدعة «الإطار يلف بالعكس» | ref 3 | ⛔ مسودة 1/12 12:00 · id 446088465 · تنتظر موافقة الكريدت |
 | DEAUTO_en_cups.mp4 | follow the key A/B/C | comments | ⛔ مسودة 1/12 16:00 · id 446088480 · تنتظر موافقة الكريدت |
 | DEAUTO_ar_cafe.mp4 | خدعة «الخطوط مايلة» | ref 3 | ⛔ مسودة 1/12 18:15 · id 446088493 · تنتظر موافقة الكريدت |
