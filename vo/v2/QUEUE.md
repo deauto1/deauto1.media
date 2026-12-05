@@ -28,7 +28,7 @@
 | DEAUTO_ar_wagon.mp4 | خدعة «الإطار يلف بالعكس» | ref 3 | ⛔ مسودة 1/12 12:00 · id 446088465 · تنتظر موافقة الكريدت |
 | DEAUTO_en_cups.mp4 | follow the key A/B/C | comments | ✅ _vo · نشر 3/12 21:00 · id 450134256 |
 | DEAUTO_ar_cafe.mp4 | خدعة «الخطوط مايلة» | ref 3 | ⛔ مسودة 1/12 18:15 · id 446088493 · تنتظر موافقة الكريدت |
-| DEAUTO_en_fit.mp4 | pause challenge 3 wheel + STOP | ref 2 | ✅ _vo · نشر 5/12 21:00 · id 450134322 |
+| DEAUTO_en_fit.mp4 | pause challenge 3 wheel + STOP | ref 2 | ✅ _vo · مجدول 5/12 21:00 · id 450134322 |
 | DEAUTO_ar_nut.mp4 | «لقيتها؟» مسمار ناقص | ref 1+2 | ⛔ مسودة 2/12 12:00 · id 446088512 · تنتظر موافقة الكريدت |
 | DEAUTO_en_wall.mp4 | pause challenge 4 wall + STOP | ref 2 | ✅ _vo · نشر 2/12 16:00 · id 450133916 |
 | DEAUTO_ar_cups.mp4 | «وين المفتاح؟» | comments | ⛔ مسودة 2/12 18:15 · id 446088528 · تنتظر موافقة الكريدت |
